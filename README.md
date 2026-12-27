@@ -94,3 +94,8 @@ the image. In a fork it publishes `ghcr.io/<owner>/<repo>`; set that package to 
 
 In `Dockerfile`, change `DEVOUR_VERSION` and the three checksums: two from `SHA256SUMS` of the release, and
 the `sha256sum` of its `LICENSES.txt`.
+
+## License
+
+[MIT](LICENSE) for this repo. Devour is also MIT, by its own contributors; its licenses are in the image at
+`/usr/share/licenses/devour/LICENSES.txt`.
