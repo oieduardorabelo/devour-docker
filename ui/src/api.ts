@@ -29,6 +29,7 @@ export type Span = {
   start_ns: string
   end_ns: string
   name: string
+  kind: number
   status: number
   status_message: string
   service: string
@@ -37,6 +38,8 @@ export type Span = {
   parent_id: string
   attributes: Attribute[]
 }
+/** What the trace waited for: these times add up to the time of the root span. */
+export type CriticalStep = { span_id: string; service: string; name: string; self_ns: string; share: string }
 export type ErrorState = 'new' | 'open' | 'back' | 'resolved' | 'ignored'
 export type ErrorGroup = {
   id: string
@@ -69,7 +72,7 @@ export type Incident = ({ check: string } | { alert: string }) & { reason: strin
 export type Answers = {
   services: { since_ms: number; slot_ms: number; services: Service[] }
   logs: { logs: Log[]; more: boolean }
-  spans: { spans: Span[]; more: boolean }
+  spans: { spans: Span[]; more: boolean; critical_path?: CriticalStep[] }
   errors: { groups: ErrorGroup[]; more: boolean }
   uptime: { checks: Check[]; alerts: Alert[]; incidents: Incident[] }
   state: { newest: string }

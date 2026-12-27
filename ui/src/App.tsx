@@ -68,7 +68,7 @@ export function App() {
       </header>
       <main>
         {route.page === 'trace' ? (
-          <TracePage trace={route.trace} />
+          <TracePage key={route.trace} trace={route.trace} chosen={route.span} />
         ) : (
           <>
             <Filters view={route.view} filters={route.filters} />

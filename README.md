@@ -75,6 +75,9 @@ Senders use `OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer%20<key>"`.
 Devour itself has no web page. This repo adds one, in its own small image: `ghcr.io/oieduardorabelo/devour-docker-ui`.
 It shows services, logs, traces, errors, and uptime, live. It only reads.
 
+In a trace: drag over the overview to zoom, and click a span for its details. Keys, after a click on a span: up and
+down choose, left folds, right unfolds, Esc closes. "Find same" on an attribute lists other traces that have it.
+
 Dev compose starts it by itself. In prod, set `DEVOUR_API_KEY_HASH`, and:
 
 ```bash

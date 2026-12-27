@@ -4,7 +4,7 @@ import { type Filter, SEVERITIES, SINCE, VIEWS, type View, viewLink } from './ro
 
 type Control =
   | { kind: 'choice'; label: string; options: readonly string[]; none?: string }
-  | { kind: 'text'; label: string; type: 'search' | 'number' }
+  | { kind: 'text'; label: string; type: 'search' | 'number'; hint?: string }
   | { kind: 'switch'; label: string }
 
 const CONTROLS: Record<Filter, Control> = {
@@ -13,6 +13,7 @@ const CONTROLS: Record<Filter, Control> = {
   env: { kind: 'text', label: 'Environment', type: 'search' },
   severity: { kind: 'choice', label: 'Level from', options: SEVERITIES, none: 'all' },
   contains: { kind: 'text', label: 'Text', type: 'search' },
+  where: { kind: 'text', label: 'Attribute', type: 'search', hint: 'key=value' },
   errors: { kind: 'switch', label: 'Only failed' },
   slower_than_ms: { kind: 'text', label: 'Slower than (ms)', type: 'number' },
   all: { kind: 'switch', label: 'Also resolved and ignored' },
@@ -42,6 +43,7 @@ export function Filters({ view, filters }: { view: View; filters: Params }) {
             type={control.type}
             min={control.type === 'number' ? 0 : undefined}
             defaultValue={value}
+            placeholder={control.hint}
             onBlur={(e) => set(name, e.target.value.trim())}
             onKeyDown={(e) => e.key === 'Enter' && set(name, e.currentTarget.value.trim())}
           />

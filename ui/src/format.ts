@@ -9,9 +9,10 @@ export function time(ms: number | null): string {
 }
 export function duration(ms: number | null): string {
   if (ms === null) return '–'
+  if (ms === 0) return '0 ms'
   if (ms < 1) return `${(ms * 1000).toFixed(0)} µs`
   if (ms < 1000) return `${ms < 10 ? ms.toFixed(1) : ms.toFixed(0)} ms`
-  if (ms < 60_000) return `${(ms / 1000).toFixed(2)} s`
+  if (ms < 60_000) return `${Number((ms / 1000).toFixed(2))} s`
   return `${(ms / 60_000).toFixed(1)} min`
 }
 export const count = (n: number) => n.toLocaleString('en')
