@@ -27,5 +27,24 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 256m
+  # The web UI on port 4320. Off, unless you add `--profile ui`. Needs DEVOUR_API_KEY_HASH.
+  ui:
+    profiles: [ui]
+    image: ${DEVOUR_UI_IMAGE:-ghcr.io/oieduardorabelo/devour-docker-ui:latest}
+    build: ui
+    environment:
+      # The host names of the UI, with spaces between, such as "logs.example.com".
+      DEVOUR_UI_HOSTS: ${DEVOUR_UI_HOSTS:-localhost 127.0.0.1}
+    ports:
+      - "127.0.0.1:4320:8080"
+    depends_on:
+      devour:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
 volumes:
   data:

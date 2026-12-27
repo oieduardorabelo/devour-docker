@@ -14,5 +14,14 @@ services:
     volumes:
       - data:/devour-data
     stop_grace_period: 15s
+  # The web UI: http://localhost:4320
+  ui:
+    image: ${DEVOUR_UI_IMAGE:-ghcr.io/oieduardorabelo/devour-docker-ui:latest}
+    build: ui
+    ports:
+      - "127.0.0.1:4320:8080"
+    depends_on:
+      devour:
+        condition: service_healthy
 volumes:
   data:
