@@ -3,7 +3,7 @@
 name: devour-dev
 services:
   devour:
-    image: ${DEVOUR_IMAGE:-devour:local}
+    image: ${DEVOUR_IMAGE:-ghcr.io/oieduardorabelo/devour-docker:latest}
     build: .
     environment:
       DEVOUR_MODE: dev

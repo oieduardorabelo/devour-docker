@@ -3,12 +3,12 @@
 name: devour
 services:
   devour:
-    image: ${DEVOUR_IMAGE:-devour:local}
+    image: ${DEVOUR_IMAGE:-ghcr.io/oieduardorabelo/devour-docker:latest}
     build: .
     command: ["--retention-days", "${DEVOUR_RETENTION_DAYS:-30}"]
     environment:
       DEVOUR_MODE: prod
-      DEVOUR_INGEST_KEY_HASH: ${DEVOUR_INGEST_KEY_HASH:?make one with "docker run --rm <image> key"}
+      DEVOUR_INGEST_KEY_HASH: ${DEVOUR_INGEST_KEY_HASH:?make one with "docker run --rm ghcr.io/oieduardorabelo/devour-docker key"}
       # Empty: the read API is off.
       DEVOUR_API_KEY_HASH: ${DEVOUR_API_KEY_HASH:-}
     # Devour has no TLS. Only a TLS proxy on this machine can reach these ports.
