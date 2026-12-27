@@ -14,6 +14,8 @@ const SORTS: Record<Sort, (a: Trace, b: Trace) => number> = {
   'most spans': (a, b) => b.spans - a.spans,
 }
 
+const took = (t: Trace) => `${t.partial ? '≥ ' : ''}${duration(t.ms)}`
+
 /** Each trace is a dot: when it began, and how long it took. */
 function Dots({ traces }: { traces: Trace[] }) {
   const [near, setNear] = useState<string>()
@@ -55,7 +57,7 @@ function Dots({ traces }: { traces: Trace[] }) {
         ))}
         {shown && (
           <div className={`tip ${shown.x > 50 ? 'to-left' : 'to-right'}`} style={{ left: `${shown.x}%`, bottom: `${Math.min(shown.y, 70)}%` }}>
-            <b>{shown.trace.first.name}</b> {duration(shown.trace.ms)}
+            <b>{shown.trace.first.name}</b> {took(shown.trace)}
             <br />
             {time(msOfNs(shown.trace.first.start_ns))} · {shown.trace.failed ? `${shown.trace.failed} failed` : 'succeeded'}
           </div>
@@ -71,7 +73,7 @@ function TraceRow({ trace: t, slowest }: { trace: Trace; slowest: number }) {
     <tr>
       <td>
         <a href={traceLink(t.id)}>{t.first.name || '(no name)'}</a>
-        <div className="under">{time(msOfNs(t.first.start_ns))} · {t.id.slice(0, 8)}</div>
+        <div className="under">{time(msOfNs(t.first.start_ns))} · {t.id.slice(0, 8)}{t.partial && ' · partial'}</div>
       </td>
       <td>
         <span className="chips">
@@ -82,7 +84,7 @@ function TraceRow({ trace: t, slowest }: { trace: Trace; slowest: number }) {
       </td>
       <td>{t.failed > 0 && <Badge of="failed" />}</td>
       <td className="took">
-        <span className="number">{duration(t.ms)}</span>
+        <span className="number">{took(t)}</span>
         <span className="meter"><i style={{ width: `${slowest === 0 ? 0 : (t.ms / slowest) * 100}%` }} /></span>
       </td>
     </tr>
@@ -113,7 +115,7 @@ export function Traces({ filters }: { filters: Params }) {
             </Table>
             <Note>
               {more && `Made of the newest ${spans.length} spans; there are more. `}
-              Spans and time count only what matches the filters. Open a trace to see all of it.
+              Spans and time count only what matches the filters. “Partial” means that the first span is not among them. Open a trace to see all of it.
             </Note>
           </>
         )

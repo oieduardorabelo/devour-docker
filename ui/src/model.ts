@@ -14,17 +14,20 @@ export const failed = (span: Span) => span.status === 2
 const earliest = (spans: Span[]) => spans.reduce((a, b) => (BigInt(b.start_ns) < BigInt(a.start_ns) ? b : a))
 const latestEnd = (spans: Span[]) => spans.reduce((a, b) => (BigInt(b.end_ns) > BigInt(a) ? b.end_ns : a), '0')
 
-export type Trace = { id: string; first: Span; services: { name: string; spans: number }[]; ms: number; spans: number; failed: number }
+/** `partial`: its root span was not found, so the trace began earlier and took longer. */
+export type Trace = { id: string; first: Span; partial: boolean; services: { name: string; spans: number }[]; ms: number; spans: number; failed: number }
 
 /** Traces, newest first, made of the spans that were found. That may not be all spans of a trace. */
 export function groupTraces(spans: Span[]): Trace[] {
   const groups = Map.groupBy(spans, (s) => s.trace_id)
   return [...groups]
     .map(([id, all]) => {
-      const first = all.find((s) => !s.parent_id) ?? earliest(all)
+      const root = all.find((s) => !s.parent_id)
+      const first = root ?? earliest(all)
       return {
         id,
         first,
+        partial: !root,
         services: [...Map.groupBy(all, (s) => s.service)].map(([name, own]) => ({ name, spans: own.length })),
         ms: msBetween(earliest(all).start_ns, latestEnd(all)),
         spans: all.length,

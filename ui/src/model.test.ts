@@ -36,7 +36,8 @@ it('keeps nanoseconds that a number cannot hold', () => {
 it('groups spans into traces, newest first', () => {
   const traces = groupTraces([span('a', '', 0, 10), span('b', 'a', 2, 30, { service: 'pay', status: 2 }), span('c', '', 5, 6, { trace_id: 't2' })])
   expect(traces.map((t) => t.id)).toEqual(['t2', 't1'])
-  expect(traces[1]).toMatchObject({ ms: 30, spans: 2, failed: 1, services: [{ name: 'shop', spans: 1 }, { name: 'pay', spans: 1 }] })
+  expect(groupTraces([span('b', 'a', 2, 30)])).toMatchObject([{ partial: true }])
+  expect(traces[1]).toMatchObject({ partial: false, ms: 30, spans: 2, failed: 1, services: [{ name: 'shop', spans: 1 }, { name: 'pay', spans: 1 }] })
 })
 
 it('sums neighbours', () => expect(sumEvery([1, 2, 3, 4, 5], 2)).toEqual([3, 7, 5]))
