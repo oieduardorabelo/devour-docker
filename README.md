@@ -13,6 +13,11 @@ One image, two modes, chosen with `DEVOUR_MODE`:
 | Read API (4319) | on, no key | off, or on with a key |
 | [Web UI](#web-ui) (4320), a second image | on, no key | off, or on with the key of the read API |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/trace-dark.png">
+  <img alt="One trace in the web UI: overview, timeline of spans, and where the time went" src="docs/trace-light.png">
+</picture>
+
 ## Image
 
 ```bash
@@ -77,6 +82,20 @@ It shows services, logs, traces, errors, and uptime, live. It only reads.
 
 In a trace: drag over the overview to zoom, and click a span for its details. Keys, after a click on a span: up and
 down choose, left folds, right unfolds, Esc closes. "Find same" on an attribute lists other traces that have it.
+
+The list of traces:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/traces-dark.png">
+  <img alt="List of traces, with a dot for each trace: when it began and how long it took" src="docs/traces-light.png">
+</picture>
+
+A chosen span, with its attributes and logs:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/span-dark.png">
+  <img alt="A chosen span of a trace, with its details in a side panel" src="docs/span-light.png">
+</picture>
 
 Dev compose starts it by itself. In prod, set `DEVOUR_API_KEY_HASH`, and:
 
