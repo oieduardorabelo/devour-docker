@@ -1,0 +1,9 @@
+{
+  "checks": [
+    { "name": "website", "url": "https://www.cloudflare.com/", "every_seconds": 60 },
+    { "name": "nightly backup", "heartbeat": "backup", "every_seconds": 86400 }
+  ],
+  "alerts": [
+    { "name": "new errors", "errors": "new" }
+  ]
+}

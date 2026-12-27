@@ -1,0 +1,31 @@
+# A server that takes data from other machines. Needs keys, see README.md.
+#   docker compose -f compose.prod.yaml up -d
+name: devour
+services:
+  devour:
+    image: ${DEVOUR_IMAGE:-devour:local}
+    build: .
+    command: ["--retention-days", "${DEVOUR_RETENTION_DAYS:-30}"]
+    environment:
+      DEVOUR_MODE: prod
+      DEVOUR_INGEST_KEY_HASH: ${DEVOUR_INGEST_KEY_HASH:?make one with "docker run --rm <image> key"}
+      # Empty: the read API is off.
+      DEVOUR_API_KEY_HASH: ${DEVOUR_API_KEY_HASH:-}
+    # Devour has no TLS. Only a TLS proxy on this machine can reach these ports.
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+      - "127.0.0.1:4319:4319"
+    volumes:
+      - data:/devour-data
+      # Checks and alerts, see examples/uptime.json:
+      # - ./uptime.json:/etc/devour/uptime.json:ro
+    restart: unless-stopped
+    # Devour needs up to 10 seconds to store what it accepted.
+    stop_grace_period: 15s
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+volumes:
+  data:

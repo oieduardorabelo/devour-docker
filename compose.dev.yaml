@@ -1,0 +1,18 @@
+# Try Devour on your own computer: no keys, reachable only from this computer.
+#   docker compose -f compose.dev.yaml up
+name: devour-dev
+services:
+  devour:
+    image: ${DEVOUR_IMAGE:-devour:local}
+    build: .
+    environment:
+      DEVOUR_MODE: dev
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+      - "127.0.0.1:4319:4319"
+    volumes:
+      - data:/devour-data
+    stop_grace_period: 15s
+volumes:
+  data:
